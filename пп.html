@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Новогодние титры 9:16 — Рендер 1080×1920 60fps</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b1320;
+    color: #fff;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 20px;
+    min-height: 100vh;
+    flex-wrap: wrap;
+  }
+  .panel {
+    width: 390px;
+    background: #162238;
+    padding: 20px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.45);
+  }
+  .panel h2 {
+    margin: 0 0 4px 0;
+    font-size: 18px;
+    color: #ffd166;
+  }
+  label {
+    font-size: 13px;
+    color: #b8c7e0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  input, textarea {
+    width: 100%;
+    background: #0b1320;
+    border: 1px solid #2b3d5b;
+    border-radius: 8px;
+    color: #fff;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 14px;
+  }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: #ffd166;
+  }
+  textarea {
+    height: 250px;
+    resize: vertical;
+    line-height: 1.4;
+  }
+  .row {
+    display: flex;
+    gap: 10px;
+  }
+  .row label { flex: 1; }
+  .tools-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2px;
+  }
+  .btn-small {
+    background: #243656;
+    color: #ffd166;
+    border: 1px solid #354d78;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    width: auto;
+  }
+  .btn-small:hover { background: #2f466e; }
+  button.main-btn {
+    background: #e63946;
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+  }
+  button.main-btn:hover { background: #d62828; }
+  button.main-btn:disabled { background: #555; cursor: not-allowed; }
+  button.preview { background: #2a9d8f; }
+  button.preview:hover { background: #21867a; }
+  #status {
+    font-size: 14px;
+    color: #ffd166;
+    font-weight: 500;
+    min-height: 20px;
+    text-align: center;
+  }
+  .count-info {
+    font-size: 12px;
+    color: #8fa3c4;
+  }
+  .preview-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  canvas {
+    width: 405px;
+    height: 720px;
+    border: 2px solid #2b3d5b;
+    border-radius: 12px;
+    background: #060b14;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  }
+</style>
+</head>
+<body>
+
+<div class="panel">
+  <h2>🎄 Настройки титров (9:16)</h2>
+
+  <label>
+    Заголовок
+    <input type="text" id="inpTitle" value="С НОВЫМ 2027 ГОДОМ!">
+  </label>
+
+  <label>
+    Подзаголовок
+    <input type="text" id="inpSubtitle" value="Спасибо каждому за поддержку канала!">
+  </label>
+
+  <div class="row">
+    <label>
+      Финальная фраза
+      <input type="text" id="inpFooter" value="Увидимся в новых видео! 🎄✨">
+    </label>
+    <label style="max-width: 110px;">
+      Длит. (сек)
+      <input type="number" id="inpDuration" value="28" min="5" max="300">
+    </label>
+  </div>
+
+  <label>
+    Список подписчиков (по одному в строке)
+    <textarea id="inpNames">HAFIS ALIRZAYEV
+Миша детектив
+ClipPulse
+Leide Maria Masteguin
+Br4ntl3y
+Життєва скарбничка
+Gabriel vídeos
+1werty1🫨
+Нади Гусейнова
+танчикиворлод
+Александр Шапиро
+Terane Memmedova
+гори бокс Елена
+Sigma
+Яна Комарова
+Елена Шибанихина
+мса
+🍪Epic Sans 🍪
+netakussia
+Iwona Budzyńska
+al4n_mtb
+Чаран
+WANT3D
+Jenell Williams
+Malaysian in LA
+Екатерина Пермякова
+Michelle Perez
+oli a legjob wwe 2k26
+vasya werwer
+Greckiy Orex
+Анна Панченко
+Łukasz Trocha
+PAKESTNIK
+Нина Терещенко
+cOOlkidd
+Орешек Поняшка 🌘
+Даниил Нестеров
+Angie Michelle Lavayen Abad
+C Wes
+sefgse
+尺丨ㄖ爪乇几 丂ㄩҜㄩ几卂
+Jeremias Orellana
+Ethan
+ELENA KULESHOVA
+MasterChefchik
+bill—cipher
+defne naci
+muhamad fauziarakhman
+Soledad
+Дмирий Винокуроа</textarea>
+  </label>
+
+  <div class="tools-row">
+    <button type="button" class="btn-small" id="btnDedupe">🧹 Убрать дубликаты</button>
+    <span class="count-info" id="countInfo">Имен в списке: 50</span>
+  </div>
+
+  <button class="main-btn preview" id="btnPreview">▶ Предпросмотр</button>
+  <button class="main-btn" id="btnRender">🎬 Отрендерить видео (1080×1920 60fps)</button>
+  <div id="status">Готово к работе</div>
+</div>
+
+<div class="preview-box">
+  <canvas id="c" width="1080" height="1920"></canvas>
+</div>
+
+<script>
+const FPS = 60;
+const W = 1080, H = 1920;
+
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const statusEl = document.getElementById('status');
+const btnRender = document.getElementById('btnRender');
+const btnPreview = document.getElementById('btnPreview');
+const btnDedupe = document.getElementById('btnDedupe');
+
+const inpTitle = document.getElementById('inpTitle');
+const inpSubtitle = document.getElementById('inpSubtitle');
+const inpFooter = document.getElementById('inpFooter');
+const inpDuration = document.getElementById('inpDuration');
+const inpNames = document.getElementById('inpNames');
+const countInfo = document.getElementById('countInfo');
+
+// ---------- Автосохранение в localStorage ----------
+const STORAGE_KEY = 'credits_9x16_settings_v1';
+
+function saveSettings() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      title: inpTitle.value,
+      subtitle: inpSubtitle.value,
+      footer: inpFooter.value,
+      duration: inpDuration.value,
+      names: inpNames.value
+    }));
+  } catch (e) { /* игнорируем — приватный режим и т.п. */ }
+}
+
+function loadSettings() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (typeof data.title === 'string') inpTitle.value = data.title;
+    if (typeof data.subtitle === 'string') inpSubtitle.value = data.subtitle;
+    if (typeof data.footer === 'string') inpFooter.value = data.footer;
+    if (data.duration != null) inpDuration.value = data.duration;
+    if (typeof data.names === 'string') inpNames.value = data.names;
+  } catch (e) { /* игнорируем */ }
+}
+
+// ---------- Настройки ----------
+function getSettings() {
+  const names = inpNames.value
+    .split('\n')
+    .map(s => s.trim())
+    .filter(Boolean);
+  return {
+    title: inpTitle.value.trim(),
+    subtitle: inpSubtitle.value.trim(),
+    footer: inpFooter.value.trim(),
+    durationSec: Math.max(5, Number(inpDuration.value) || 28),
+    names
+  };
+}
+
+function updateCounter() {
+  const { names } = getSettings();
+  countInfo.textContent = `Имен в списке: ${names.length}`;
+}
+
+// ---------- Удаление дубликатов ----------
+btnDedupe.onclick = () => {
+  const { names } = getSettings();
+  const unique = [];
+  const seen = new Set();
+  for (const name of names) {
+    if (!seen.has(name)) {
+      seen.add(name);
+      unique.push(name);
+    }
+  }
+  const removed = names.length - unique.length;
+  inpNames.value = unique.join('\n');
+  updateCounter();
+  saveSettings();
+  renderStaticPreview();
+  statusEl.textContent = removed > 0
+    ? `🧹 Удалено дубликатов: ${removed}`
+    : '✨ Повторов не найдено';
+};
+
+// ---------- Снежинки и огоньки ----------
+const snowflakes = Array.from({ length: 180 }, (_, i) => ({
+  x: (i * 137.5) % W,
+  y: (i * 293.3) % H,
+  r: 1.8 + (i % 5) * 1.0,
+  speedY: 95 + (i % 7) * 28,
+  drift: 16 + (i % 4) * 10,
+  phase: i * 0.7,
+  alpha: 0.35 + (i % 6) * 0.1
+}));
+
+const lights = Array.from({ length: 26 }, (_, i) => ({
+  x: (i * 311) % W,
+  y: (i * 257) % H,
+  r: 45 + (i % 5) * 28,
+  color: i % 3 === 0 ? '255, 209, 102' : (i % 3 === 1 ? '230, 57, 70' : '42, 157, 143'),
+  phase: i * 1.1
+}));
+
+// ---------- Перенос строк ----------
+function drawWrappedText(text, x, y, maxWidth, lineHeight) {
+  const words = text.split(' ');
+  let line = '';
+  let currentY = y;
+  for (let n = 0; n < words.length; n++) {
+    const testLine = line + words[n] + ' ';
+    if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+      ctx.fillText(line.trim(), x, currentY);
+      line = words[n] + ' ';
+      currentY += lineHeight;
+    } else {
+      line = testLine;
+    }
+  }
+  ctx.fillText(line.trim(), x, currentY);
+  return currentY;
+}
+
+// ---------- Отрисовка кадра ----------
+function drawFrame(t, settings) {
+  // Ночной новогодний фон
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#050b16');
+  bg.addColorStop(0.5, '#0d1b33');
+  bg.addColorStop(1, '#071020');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Мерцающая гирлянда
+  for (const l of lights) {
+    const pulse = 0.06 + 0.05 * Math.sin(t * 1.8 + l.phase);
+    const grad = ctx.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.r);
+    grad.addColorStop(0, `rgba(${l.color}, ${pulse})`);
+    grad.addColorStop(1, `rgba(${l.color}, 0)`);
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(l.x, l.y, l.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Снег
+  for (const s of snowflakes) {
+    const sy = (s.y + t * s.speedY) % (H + 20) - 10;
+    const sx = (s.x + Math.sin(t * 1.2 + s.phase) * s.drift + W) % W;
+    ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
+    ctx.beginPath();
+    ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Вертикальная компоновка в 1 колонку
+  const rowHeight = 76;
+  const headerSpace = 340;
+  const footerSpace = 240;
+  const blockHeight = headerSpace + settings.names.length * rowHeight + footerSpace;
+  const totalDistance = H + blockHeight;
+  const progress = t / settings.durationSec;
+  const startY = H + 80 - progress * totalDistance;
+
+  ctx.textAlign = 'center';
+
+  // Заголовок
+  ctx.save();
+  ctx.shadowColor = 'rgba(255, 209, 102, 0.55)';
+  ctx.shadowBlur = 26;
+  ctx.fillStyle = '#ffd166';
+  ctx.font = 'bold 64px "Segoe UI Emoji", "Segoe UI", Arial, sans-serif';
+  const titleEndY = drawWrappedText(`✨ ${settings.title} ✨`, W / 2, startY, W - 120, 76);
+  ctx.restore();
+
+  // Подзаголовок
+  ctx.fillStyle = '#e0fbfc';
+  ctx.font = '34px "Segoe UI Emoji", "Segoe UI", Arial, sans-serif';
+  const subEndY = drawWrappedText(settings.subtitle, W / 2, titleEndY + 75, W - 140, 46);
+
+  // Золотой разделитель
+  const lineY = subEndY + 50;
+  ctx.strokeStyle = 'rgba(255, 209, 102, 0.5)';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(W / 2 - 280, lineY);
+  ctx.lineTo(W / 2 + 280, lineY);
+  ctx.stroke();
+
+  // Имена подписчиков по центру (1 колонка для 9:16)
+  ctx.font = '600 42px "Segoe UI Emoji", "Segoe UI", Arial, sans-serif';
+  const namesStartY = lineY + 95;
+  for (let i = 0; i < settings.names.length; i++) {
+    const y = namesStartY + i * rowHeight;
+    if (y > -80 && y < H + 80) {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(settings.names[i], W / 2, y, W - 110);
+    }
+  }
+
+  // Финальная надпись
+  const footerY = namesStartY + settings.names.length * rowHeight + 80;
+  ctx.save();
+  ctx.shadowColor = 'rgba(255, 209, 102, 0.5)';
+  ctx.shadowBlur = 22;
+  ctx.fillStyle = '#ffd166';
+  ctx.font = 'bold 48px "Segoe UI Emoji", "Segoe UI", Arial, sans-serif';
+  drawWrappedText(settings.footer, W / 2, footerY, W - 120, 62);
+  ctx.restore();
+
+  // Плавная виньетка сверху и снизу
+  const topFade = ctx.createLinearGradient(0, 0, 0, 170);
+  topFade.addColorStop(0, '#050b16');
+  topFade.addColorStop(1, 'rgba(5, 11, 22, 0)');
+  ctx.fillStyle = topFade;
+  ctx.fillRect(0, 0, W, 170);
+
+  const botFade = ctx.createLinearGradient(0, H - 170, 0, H);
+  botFade.addColorStop(0, 'rgba(7, 16, 32, 0)');
+  botFade.addColorStop(1, '#071020');
+  ctx.fillStyle = botFade;
+  ctx.fillRect(0, H - 170, W, 170);
+}
+
+// ---------- Статичный предпросмотр ----------
+let previewAnim = null;
+
+function renderStaticPreview() {
+  if (previewAnim) {
+    cancelAnimationFrame(previewAnim);
+    previewAnim = null;
+  }
+  const s = getSettings();
+  drawFrame(s.durationSec * 0.22, s);
+}
+
+// ---------- Реакция на ввод ----------
+[inpTitle, inpSubtitle, inpFooter, inpDuration, inpNames].forEach(el => {
+  el.addEventListener('input', () => {
+    updateCounter();
+    saveSettings();
+    renderStaticPreview();
+  });
+});
+
+// ---------- Инициализация ----------
+loadSettings();
+updateCounter();
+renderStaticPreview();
+
+// ---------- Кнопка предпросмотра ----------
+btnPreview.onclick = () => {
+  if (previewAnim) cancelAnimationFrame(previewAnim);
+  const s = getSettings();
+  const start = performance.now();
+  function loop(now) {
+    const t = ((now - start) / 1000) % s.durationSec;
+    drawFrame(t, s);
+    previewAnim = requestAnimationFrame(loop);
+  }
+  previewAnim = requestAnimationFrame(loop);
+};
+
+// ---------- Покадровый оффлайн-рендер ----------
+btnRender.onclick = async () => {
+  if (previewAnim) {
+    cancelAnimationFrame(previewAnim);
+    previewAnim = null;
+  }
+  const s = getSettings();
+  if (s.names.length === 0) {
+    statusEl.textContent = '⚠️ Добавьте хотя бы одно имя в список.';
+    return;
+  }
+
+  btnRender.disabled = true;
+  btnPreview.disabled = true;
+  statusEl.textContent = 'Подготовка к рендеру...';
+
+  const totalFrames = s.durationSec * FPS;
+  const stream = canvas.captureStream(0);
+  const track = stream.getVideoTracks()[0];
+
+  const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+    ? 'video/webm;codecs=vp9'
+    : 'video/webm';
+
+  const recorder = new MediaRecorder(stream, {
+    mimeType: mime,
+    videoBitsPerSecond: 16_000_000
+  });
+
+  const chunks = [];
+  recorder.ondataavailable = e => {
+    if (e.data.size > 0) chunks.push(e.data);
+  };
+
+  recorder.onstop = () => {
+    const blob = new Blob(chunks, { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'new_year_credits_9x16_60fps.webm';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    statusEl.textContent = '✅ Готово! Видео сохранено в «Загрузки».';
+    btnRender.disabled = false;
+    btnPreview.disabled = false;
+  };
+
+  recorder.start();
+
+  for (let frame = 0; frame <= totalFrames; frame++) {
+    const t = frame / FPS;
+    drawFrame(t, s);
+    if (track.requestFrame) track.requestFrame();
+
+    if (frame % 15 === 0) {
+      const pct = Math.round((frame / totalFrames) * 100);
+      statusEl.textContent = `Рендеринг: ${pct}% (кадр ${frame} из ${totalFrames})...`;
+      await new Promise(r => setTimeout(r, 16));
+    }
+  }
+
+  recorder.stop();
+};
+</script>
+
+</body>
+</html>

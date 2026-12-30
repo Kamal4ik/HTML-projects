@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="az" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kamal Əliyev - İnteraktiv Portfolio</title>
+    <!-- Chosen Palette: Slate & Cyan -->
+    <!-- Application Structure Plan: A single-page portfolio designed for intuitive exploration. The structure includes a hero section for immediate impact, a personal 'About Me' section, an interactive skills showcase with a chart, a chronological timeline for education, and a placeholder for a project portfolio. This non-linear, thematic structure is more engaging than a traditional resume and allows recruiters to quickly navigate to their areas of interest, enhancing usability. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Skills List -> Goal: Compare/Inform -> Viz: Grid of Skills with Icons (HTML/Tailwind) & Bar Chart for Languages (Chart.js). Justification: A grid is clear and scannable, while a chart provides a quick visual comparison of language proficiency.
+        - Report Info: Education History -> Goal: Show Progression -> Viz: Vertical Timeline (HTML/Tailwind). Justification: Intuitively represents chronological data.
+        - Report Info: Personal summary -> Goal: Inform/Connect -> Viz: Two-column layout with photo placeholder. Justification: Creates a personal connection.
+        Library/Method: Chart.js for the bar chart, HTML/Tailwind for all other structural and visual elements. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            margin: auto;
+            height: 300px;
+            width: 100%;
+            max-width: 600px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold text-slate-900">Kamal Əliyev</a>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#haqqimda" class="text-slate-600 hover:text-cyan-600 transition-colors">Haqqımda</a>
+                <a href="#bacariqlar" class="text-slate-600 hover:text-cyan-600 transition-colors">Bacarıqlar</a>
+                <a href="#tehsil" class="text-slate-600 hover:text-cyan-600 transition-colors">Təhsil</a>
+                <a href="#portfolio" class="text-slate-600 hover:text-cyan-600 transition-colors">Portfolio</a>
+            </div>
+            <a href="mailto:kyamal.aliyev2009@gmail.com" class="hidden md:block bg-cyan-600 text-white px-4 py-2 rounded-lg hover:bg-cyan-700 transition-colors">Əlaqə</a>
+            <button id="mobile-menu-button" class="md:hidden">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#haqqimda" class="block py-2 text-slate-600 hover:text-cyan-600">Haqqımda</a>
+            <a href="#bacariqlar" class="block py-2 text-slate-600 hover:text-cyan-600">Bacarıqlar</a>
+            <a href="#tehsil" class="block py-2 text-slate-600 hover:text-cyan-600">Təhsil</a>
+            <a href="#portfolio" class="block py-2 text-slate-600 hover:text-cyan-600">Portfolio</a>
+            <a href="mailto:kyamal.aliyev2009@gmail.com" class="block mt-2 text-center bg-cyan-600 text-white px-4 py-2 rounded-lg hover:bg-cyan-700">Əlaqə</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <!-- Hero Section -->
+        <section class="text-center py-16 md:py-24">
+            <h1 class="text-4xl md:text-6xl font-bold text-slate-900 mb-4">Kamal Əliyev</h1>
+            <p class="text-lg md:text-xl text-cyan-600 font-medium">AI Mütəxəssisi | Roblox Developer | Kontent Yaradıcısı</p>
+            <div class="mt-8 flex justify-center space-x-6 text-2xl text-slate-500">
+                <a href="mailto:kyamal.aliyev2009@gmail.com" class="hover:text-cyan-600 transition-colors"><i class="fas fa-envelope"></i></a>
+                <a href="tel:+994503637560" class="hover:text-cyan-600 transition-colors"><i class="fas fa-phone"></i></a>
+                <!-- Add LinkedIn/GitHub links when available -->
+                <!-- <a href="#" class="hover:text-cyan-600 transition-colors"><i class="fab fa-linkedin"></i></a> -->
+                <!-- <a href="#" class="hover:text-cyan-600 transition-colors"><i class="fab fa-github"></i></a> -->
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="haqqimda" class="py-16 scroll-mt-20">
+            <div class="max-w-4xl mx-auto grid md:grid-cols-3 gap-8 md:gap-12 items-center">
+                <div class="md:col-span-1 flex justify-center">
+                    <div class="w-48 h-48 rounded-full bg-slate-300 flex items-center justify-center">
+                        <i class="fas fa-user text-6xl text-slate-500"></i>
+                         <!-- <img src="your-photo.jpg" alt="Kamal Əliyev" class="w-48 h-48 rounded-full object-cover"> -->
+                    </div>
+                </div>
+                <div class="md:col-span-2">
+                    <h2 class="text-3xl font-bold mb-4 text-slate-900">Haqqımda</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Mən süni intellekt (AI) üzrə biliklərə və promtların yaradılmasında təcrübəyə malik gənc mütəxəssisəm. Kodland-ın "Roblox Developer" kursunu uğurla bitirərək proqramlaşdırma və 3D dizayn sahəsində fundamental biliklər əldə etmişəm. Eyni zamanda, sosial media hesablarının idarə edilməsi, vizual kontentin (kartlar, önizləmələr) hazırlanması və video montajı bacarıqlarım var. Güclü texniki savadım və Microsoft Office proqramlarında sərbəst işləmək qabiliyyətimlə seçilirəm. Yeni texnologiyaları öyrənməyə və tətbiq etməyə həvəsliyəm.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="bacariqlar" class="py-16 bg-white rounded-2xl shadow-sm scroll-mt-20">
+             <div class="max-w-6xl mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-12 text-slate-900">Texniki və Yaradıcı Bacarıqlar</h2>
+                <p class="text-center text-slate-600 max-w-2xl mx-auto mb-12">
+                    Burada mənim əsas səriştələrim və biliklərim toplanıb. Bu bölmə, mənim müxtəlif sahələrdəki bacarıqlarımı ətraflı şəkildə nümayiş etdirir və potensialımı anlamağa kömək edir.
+                </p>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <div class="bg-slate-50 p-6 rounded-lg">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-robot text-2xl text-cyan-600 mr-4"></i>
+                            <h3 class="text-xl font-bold">Süni İntellekt (AI)</h3>
+                        </div>
+                        <p class="text-slate-600">Promtların Yaradılması, AI Alətlərinin İstifadəsi</p>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-lg">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-gamepad text-2xl text-cyan-600 mr-4"></i>
+                            <h3 class="text-xl font-bold">Proqramlaşdırma</h3>
+                        </div>
+                        <p class="text-slate-600">Roblox Studio, Lua (əsas biliklər)</p>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-lg">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-cube text-2xl text-cyan-600 mr-4"></i>
+                            <h3 class="text-xl font-bold">3D Dizayn</h3>
+                        </div>
+                        <p class="text-slate-600">Roblox platformasında 3D modelləşdirmə</p>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-lg">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-palette text-2xl text-cyan-600 mr-4"></i>
+                            <h3 class="text-xl font-bold">Qrafik Dizayn</h3>
+                        </div>
+                        <p class="text-slate-600">Kartlar, önizləmələr və digər vizual kontent</p>
+                    </div>
+                    
+                    <div class="bg-slate-50 p-6 rounded-lg">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-video text-2xl text-cyan-600 mr-4"></i>
+                            <h3 class="text-xl font-bold">Video Montajı</h3>
+                        </div>
+                        <p class="text-slate-600">Professional video redaktə proqramları ilə iş</p>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-lg">
+                        <div class="flex items-center mb-3">
+                            <i class="fas fa-share-alt text-2xl text-cyan-600 mr-4"></i>
+                            <h3 class="text-xl font-bold">Sosial Media</h3>
+                        </div>
+                        <p class="text-slate-600">Hesabların idarə edilməsi və kontent strategiyası</p>
+                    </div>
+
+                </div>
+                <div class="mt-16">
+                    <h3 class="text-2xl font-bold text-center mb-8 text-slate-900">Dil Bilikləri</h3>
+                     <div class="chart-container">
+                        <canvas id="languageSkillsChart"></canvas>
+                    </div>
+                </div>
+             </div>
+        </section>
+        
+        <!-- Education Section -->
+        <section id="tehsil" class="py-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-12 text-slate-900">Təhsil Yolu</h2>
+            <p class="text-center text-slate-600 max-w-2xl mx-auto mb-12">
+                Bu zaman xətti, mənim akademik və peşəkar inkişafımı xronoloji ardıcıllıqla göstərir. Hər bir mərhələ, bilik və bacarıqlarımın formalaşmasında mühüm rol oynamışdır.
+            </p>
+            <div class="relative max-w-2xl mx-auto">
+                <div class="absolute left-1/2 top-0 h-full w-0.5 bg-slate-300"></div>
+                
+                <!-- Timeline Item 1 -->
+                <div class="relative mb-8">
+                    <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-cyan-600 rounded-full ring-4 ring-white"></div>
+                    <div class="md:ml-[55%] p-6 bg-white rounded-lg shadow-sm">
+                        <p class="text-sm text-slate-500 mb-1">Sentyabr 2015 - Hal-hazırda</p>
+                        <h3 class="text-lg font-bold">Orta Təhsil</h3>
+                        <p class="text-slate-600">83№ məktəb-lisey, Binəqədi rayonu (10-cu sinif tamamlanıb)</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                 <div class="relative mb-8">
+                    <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-cyan-600 rounded-full ring-4 ring-white"></div>
+                    <div class="md:mr-[55%] p-6 bg-white rounded-lg shadow-sm text-right">
+                         <p class="text-sm text-slate-500 mb-1">Yanvar 2021 – Avqust 2021</p>
+                        <h3 class="text-lg font-bold">"Roblox Developer" Kursu</h3>
+                        <p class="text-slate-600">Kodland</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="py-16 bg-slate-100 rounded-2xl scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-4 text-slate-900">Portfolio</h2>
+            <p class="text-center text-slate-600 max-w-2xl mx-auto mb-12">
+                Burada mənim gördüyüm işlərdən nümunələr yerləşdiriləcək. Hər bir layihə, bacarıqlarımı praktiki olaraq necə tətbiq etdiyimi göstərir. (Tezliklə yüklənəcək)
+            </p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Placeholder card -->
+                <div class="bg-white rounded-lg shadow-sm p-6 flex flex-col items-center justify-center text-center h-64 border-2 border-dashed border-slate-300">
+                    <i class="fas fa-rocket text-4xl text-slate-400 mb-4"></i>
+                    <h3 class="font-bold text-slate-700">Layihə Adı</h3>
+                    <p class="text-slate-500">Tezliklə...</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-6 flex flex-col items-center justify-center text-center h-64 border-2 border-dashed border-slate-300">
+                     <i class="fas fa-film text-4xl text-slate-400 mb-4"></i>
+                    <h3 class="font-bold text-slate-700">Layihə Adı</h3>
+                    <p class="text-slate-500">Tezliklə...</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-6 flex flex-col items-center justify-center text-center h-64 border-2 border-dashed border-slate-300">
+                    <i class="fas fa-brush text-4xl text-slate-400 mb-4"></i>
+                    <h3 class="font-bold text-slate-700">Layihə Adı</h3>
+                    <p class="text-slate-500">Tezliklə...</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-300 mt-16">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <h3 class="text-2xl font-bold text-white mb-2">Əlaqə saxlamaq üçün</h3>
+            <p class="mb-6">Müzakirə etmək istədiyiniz bir layihə və ya fürsət var?</p>
+            <a href="mailto:kyamal.aliyev2009@gmail.com" class="bg-cyan-600 text-white px-6 py-3 rounded-lg hover:bg-cyan-700 transition-colors">kyamal.aliyev2009@gmail.com</a>
+            <div class="mt-8 flex justify-center space-x-6 text-2xl">
+                 <a href="tel:+994503637560" class="hover:text-cyan-500 transition-colors"><i class="fas fa-phone"></i></a>
+                 <!-- Add LinkedIn/GitHub links when available -->
+            </div>
+            <p class="text-sm text-slate-500 mt-8">&copy; 2025 Kamal Əliyev. Bütün hüquqlar qorunur.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Language Skills Chart
+            const ctx = document.getElementById('languageSkillsChart').getContext('2d');
+            const languageSkillsChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Azərbaycan dili', 'Rus dili', 'İngilis dili'],
+                    datasets: [{
+                        label: 'Bilik Səviyyəsi',
+                        data: [100, 85, 40],
+                        backgroundColor: [
+                            'rgba(22, 163, 74, 0.6)', // Green for native
+                            'rgba(34, 197, 94, 0.6)', // Light Green for excellent
+                            'rgba(134, 239, 172, 0.6)' // Lighter green for basic
+                        ],
+                        borderColor: [
+                            'rgba(22, 163, 74, 1)',
+                            'rgba(34, 197, 94, 1)',
+                            'rgba(134, 239, 172, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                             ticks: {
+                                callback: function(value) {
+                                    return value + '%'
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                             callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.x !== null) {
+                                        let level;
+                                        if(context.label === 'Azərbaycan dili') level = 'Ana dili';
+                                        if(context.label === 'Rus dili') level = 'Əla';
+                                        if(context.label === 'İngilis dili') level = 'Əsas';
+                                        label += `${context.parsed.x}% (${level})`;
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
